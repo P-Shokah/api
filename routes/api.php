@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\api\HelloController;
+use App\Http\Controllers\api\RegisterController;
 use App\Http\Controllers\api\StudentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -34,3 +35,12 @@ Route::get('/hello', function() {
 
 Route::get('/course-info', [HelloController::class, 'courseInfo']);
 Route::get('/student-info', [StudentController::class, 'studentInfo']);
+
+Route::get('/greet-user', function(Request $request){
+    $name = $request -> query('name', 'Guest');
+    return response()->json([
+        'message' => "Hello, $name! welcome to our MTN momo API"
+    ]);
+});
+
+Route::post('/register', [RegisterController::class, 'register']);
